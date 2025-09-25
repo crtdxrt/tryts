@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Projects</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: white;
+      background: #1a0033;
+      overflow-x: hidden;
+    }
+
+    /* Navigation bar */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      background: rgba(0,0,0,0.3);
+      padding: 12px 0;
+      border-radius: 12px;
+      margin: 20px auto;
+      width: fit-content;
+      animation: fadeInDown 1s ease-out;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+      transform: scale(1.1);
+    }
+
+    /* Projects box */
+    .content-box {
+      background: rgba(0,0,0,0.3);
+      border-radius: 16px;
+      padding: 20px;
+      max-width: 1000px;
+      margin: 30px auto;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .content-box h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Games row */
+    .games {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+    }
+
+    .game {
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.6s ease forwards;
+    }
+
+    .game:nth-child(1) { animation-delay: 0.2s; }
+    .game:nth-child(2) { animation-delay: 0.4s; }
+    .game:nth-child(3) { animation-delay: 0.6s; }
+    .game:nth-child(4) { animation-delay: 0.8s; }
+    .game:nth-child(5) { animation-delay: 1s; }
+
+    .game img {
+      width: 160px;
+      border-radius: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .game img:hover {
+      transform: scale(1.15) rotate(3deg);
+    }
+
+    .game p {
+      margin-top: 8px;
+    }
+
+    .game a {
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Logo */
+    .logo {
+      display: block;
+      margin: 20px auto;
+      max-width: 120px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <audio autoplay loop>
+    <source src="bgMusic.mp3" type="audio/mpeg">
+  </audio>
+
+  <img src="logo.png" alt="Logo" class="logo">
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="projects.html">Projects</a>
+    <a href="fnf.html">FNF</a>
+    <a href="ruffle.html">Ruffle</a>
+    <a href="drive-mad.html">Drive Mad</a>
+ <a href="bitlife.html">Bitlife</a>
+<a href="stickmanhook.html">Stickman Hook</a>
+  </nav>
+
+  <!-- Projects -->
+  <div class="content-box">
+    <h1>Projects / Games</h1>
+    <div class="games">
+      <div class="game">
+        <a href="fnf.html">
+          <img src="fridaynightfunkin.png" alt="Friday Night Funkin">
+          <p>Friday Night Funkin</p>
+        </a>
+      </div>
+      <div class="game">
+        <a href="ruffle.html">
+          <img src="ruffle-logo.png" alt="Ruffle Flash Emulator">
+          <p>Ruffle</p>
+        </a>
+      </div>
+      <div class="game">
+        <a href="flappybird.html">
+          <img src="flappybird.png" alt="Flappy Bird">
+          <p>Flappy Bird</p>
+        </a>
+      </div>
+      <div class="game">
+        <a href="drive-mad.html">
+          <img src="drive-mad.png" alt="DM">
+          <p>Drive Mad</p>
+        </a>
+      </div>
+      <div class="game">
+        <a href="duplicate.html">
+          <img src="fridaynightfunkin.png" alt="Duplicate Game">
+          <p>Duplicate Game</p>
+        </a>
+      </div>
+ <div class="game">
+        <a href="bitlife.html">
+          <img src="bitlife.png" alt="Bitlife">
+          <p>Bitlife</p>
+        </a>
+      </div>
+<div class="game">
+        <a href="stickmanhook.html">
+          <img src="stickmanhook.png" alt="Stickman Hook">
+          <p>Stickman Hook</p>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="particles.js"></script>
+  <script src="fade.js"></script>
+
+  <!-- Alphabetical sorting script -->
+  <script>
+    window.addEventListener("DOMContentLoaded", () => {
+      const container = document.querySelector(".games");
+      const games = Array.from(container.querySelectorAll(".game"));
+
+      games.sort((a, b) => {
+        const nameA = a.querySelector("p").innerText.toLowerCase();
+        const nameB = b.querySelector("p").innerText.toLowerCase();
+        return nameA.localeCompare(nameB);
+      });
+
+      container.innerHTML = "";
+      games.forEach(game => container.appendChild(game));
+    });
+  </script>
+</body>
+</html>

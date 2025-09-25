@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ruffle Game</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/png" href="dri.png">
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1a1a40, #4b006e);
+    }
+    .logo {
+      width: 150px;
+      margin: 20px auto;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+    .content-box {
+      width: 95%;
+      max-width: 1280px;
+      margin: auto;
+      text-align: center;
+    }
+    #ruffle-container {
+      width: 100%;
+      max-width: 1280px;
+      height: 720px;
+      margin: auto;
+      border-radius: 12px;
+      background: #000;
+    }
+    nav {
+      text-align: center;
+      margin: 10px 0;
+    }
+    nav a {
+      margin: 0 15px;
+      color: white;
+      text-decoration: none;
+      font-family: 'Inconsolata', monospace;
+      font-size: 16px;
+    }
+    nav a:hover { color: #b300ff; }
+    #fullscreen-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 12px;
+      background: #b300ff;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: 'Inconsolata', monospace;
+      text-decoration: none;
+    }
+    #fullscreen-btn:hover { background: #ff00ff; }
+  </style>
+</head>
+<body>
+  <canvas id="particles"></canvas>
+  <audio autoplay loop>
+    <source src="bgMusic.mp3" type="audio/mpeg">
+  </audio>
+
+  <img src="ruffle-logo.png" alt="Ruffle Logo" class="logo">
+
+  <nav>
+   <nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="projects.html">Projects</a>
+  <a href="fnf.html">FNF</a>
+  <a href="ruffle.html">Ruffle</a>
+</nav>
+
+  </nav>
+
+  <div class="content-box">
+    <h1>Ruffle Emulator</h1>
+    <div id="ruffle-container"></div>
+    <a id="fullscreen-btn">Fullscreen</a>
+  </div>
+
+  <script src="particles.js"></script>
+  <script src="fade.js"></script>
+  
+  <!-- Ruffle Emulator -->
+ <script src="ruffle/ruffle.js"></script>
+<script>
+  window.RufflePlayer = window.RufflePlayer || {};
+  const ruffle = window.RufflePlayer.newest();
+  const container = document.getElementById("ruffle-container");
+  const player = ruffle.createPlayer();
+  container.appendChild(player);
+  player.load("ruffle/game.swf"); // local SWF
+</script>
+
+
+    // Fullscreen button
+    const fullscreenBtn = document.getElementById("fullscreen-btn");
+    fullscreenBtn.addEventListener("click", () => {
+      if (player.requestFullscreen) {
+        player.requestFullscreen();
+      } else if (player.webkitRequestFullscreen) {
+        player.webkitRequestFullscreen();
+      } else if (player.msRequestFullscreen) {
+        player.msRequestFullscreen();
+      }
+    });
+  </script>
+</body>
+</html>
+
